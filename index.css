@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-press-start: "Press Start 2P", "Courier New", monospace;
+  --font-share: "Share Tech Mono", monospace;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-nes-bg: #0a0a0a;
+  --color-nes-board-dark: #006400;
+  --color-nes-board-light: #F5DEB3;
+  --color-nes-border: #333333;
+  
+  --color-nes-red: #e74c3c;
+  --color-nes-yellow: #00FF41;
+  --color-nes-blue: #3498db;
+  --color-nes-orange: #00FF41;
+  --color-nes-cream: #ffffff;
+}
+
+/* Base resets & CRT scanline effect (subtle) Option */
+.retro-crt-screen {
+  position: relative;
+  overflow: hidden;
+}
+
+.retro-crt-screen::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0.05) 50%, rgba(0, 0, 0, 0.15) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0.6;
+}
+
+/* NES style chunky border */
+.nes-container {
+  border: 4px solid #ffffff;
+  background: #111111;
+  position: relative;
+}
+
+.nes-container-light {
+  border: 4px solid #ffffff;
+  background: #fafafa;
+  position: relative;
+}
+
+/* Retro arcade scanline flash animation for when AI moves */
+@keyframes signal-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.status-pulse {
+  animation: signal-pulse 1s infinite;
+}
+
+/* Step-based pixel transitions (non-smooth instant step jumps for moves) */
+.pixel-move-snap {
+  transition: transform 0.05s steps(2, end);
+}
+
+/* NES Button style */
+.nes-btn {
+  background-color: #ffffff;
+  color: #000000;
+  font-family: var(--font-mono);
+  font-weight: bold;
+  text-transform: uppercase;
+  border-bottom: 4px solid #999999;
+  border-right: 4px solid #999999;
+  border-top: 4px solid #ffffff;
+  border-left: 4px solid #ffffff;
+  transition: none;
+  cursor: pointer;
+}
+
+.nes-btn:hover {
+  background-color: #00FF41;
+  color: #000000;
+  border-color: #008820;
+}
+
+.nes-btn:active {
+  transform: translate(2px, 2px);
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+.nes-btn-gray {
+  border: 4px solid #333333;
+  background-color: #1e1e1e;
+  color: #ffffff;
+  font-family: var(--font-mono);
+}
+
+.nes-btn-gray:hover {
+  background-color: #333333;
+}
+
+.nes-btn-red {
+  border: 4px solid #e74c3c;
+  background-color: #3e1212;
+  color: #e74c3c;
+  font-family: var(--font-mono);
+}
+
+.nes-btn-red:hover {
+  background-color: #e74c3c;
+  color: #ffffff;
+}

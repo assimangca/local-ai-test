@@ -1,0 +1,6 @@
+{
+  "name": "8-bit Retro Chess",
+  "description": "A fully playable retro 8-bit style chess game against LM Studio AI (DeepSeek) or a local smart fallback engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
